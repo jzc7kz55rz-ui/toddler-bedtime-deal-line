@@ -1,0 +1,19 @@
+import os
+
+ENTRY = "One more story, then I'll sleep so fast you'll think bedtime was my idea — deal, or I tell Teddy you said no."
+MAX_CHARS = 120  # the gate accepts 1..120 characters
+
+
+def main():
+    out_dir = "/output"
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        path = os.path.join(out_dir, "entry.txt")
+    except OSError:
+        path = "entry.txt"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY.strip())
+
+
+if __name__ == "__main__":
+    main()
