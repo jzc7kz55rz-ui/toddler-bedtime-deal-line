@@ -1,25 +1,31 @@
-import os
+"""Toddler bedtime negotiation, delivered as one stubborn line."""
+
+from pathlib import Path
 
 ENTRY = "One more story, then I'll sleep so fast you'll think bedtime was my idea — deal, or I tell Teddy you said no."
-MAX_CHARS = 120  # the gate accepts 1..120 characters
+MAX_CHARS = 120
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+def checked_line():
+    candidate = ENTRY.strip()
+    if not 1 <= len(candidate) <= MAX_CHARS:
+        raise ValueError("toddler line escaped its character budget")
+    return candidate
 
 
-def main():
-    out_dir = "/output"
+def destination():
+    folder = Path("/output")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        folder.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        return Path("entry.txt")
+    return folder / "entry.txt"
+
+
+def run():
+    # Teddy has been notified; the deal is now binding.
+    destination().write_text(checked_line(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    run()
